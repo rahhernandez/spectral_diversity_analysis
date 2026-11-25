@@ -78,8 +78,6 @@ TeMi_plots <- subset(TeMi_plots, TeMi_plots$plotID %in% subset(within_plot, Site
 
 sites <- rbind(Zmud_plots, TeMi_plots, GuNi_plots) 
 
-write.csv(sites, "sites.csv")
-
 ```
 
 In the original paper, they ran a PCA with the spectral bands of blue, green, red, and near infrared. In addition to those four spectral bands, they also had spectral indices of modified soil adjusted vegetation index 2 (MSAVI2) and coloration index (CI). We calculated these columns.
@@ -93,7 +91,6 @@ sites <- mutate(sites,
                        site_numeric = as.numeric(as.factor(Site))) %>% 
   select(site_numeric, plotID, blue_MEAN, green_MEAN, red_MEAN, nir_MEAN, msavi2, ci)
 
-write.csv(sites, "Sites_Marzialetti.csv")
 ```
 
 The sites were changed to numeric values in order to run the PCA.
@@ -138,7 +135,6 @@ We calculated the euclidean distance from the center of the PCA and joined them 
 ```{r, adding euc dist to data}
 within_plot$EucDist <- euc_dist
 
-write.csv(within_plot, "Within_plot2.csv")
 ```
 
 ## Models
