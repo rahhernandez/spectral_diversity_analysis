@@ -1,0 +1,135 @@
+---
+title: "2_alpha_nmds"
+author: "Rosaleen Hernandez"
+date: "2026-11-25"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r, packages, results = 'hide', warning = FALSE, message = FALSE}
+library(readxl)
+library(tidyverse)
+library(pracma)
+library(lme4)
+library(modelsummary)
+library(marginaleffects)
+library(patchwork)
+library(ggrepel)
+library(vegan)
+```
+
+```{r}
+load("~/spectral_diversity_analysis/alpha_pca_2.RData")
+```
+
+# Purpose
+
+
+# 4 Bands, 2 Metrics (Their Study) NMDS
+
+```{r, 4 bands with 2 metrics}
+set.seed(2)
+
+study_nmds <- metaMDS(study_sites[,3:8],
+k = 2, distance = "euclidean")
+
+stressplot(study_nmds)
+```
+
+```{r}
+plot(study_nmds)
+```
+## Extracting Distance
+
+```{r, calculating the euclidean distance manually}
+
+study_eucdist.nmds <- sqrt(study_nmds$points[,1]^2 + study_nmds$points[,2]^2)
+
+```
+```{r}
+
+within_plot$EucDist.nmds <- study_eucdist.nmds
+
+```
+
+## Modeling
+
+```{r, shannon}
+shan.lm.nmds <- lm(ShanDiv ~ EucDist.nmds*Site, data = within_plot)
+summary(shan.lm.nmds)
+anova(shan.lm.nmds)
+```
+
+
+```{r, invsimp}
+invsimp.lm.nmds <-lm(InvSimp ~ EucDist.nmds*Site, data = within_plot)
+summary(invsimp.lm.nmds)
+anova(invsimp.lm.nmds)
+
+```
+
+```{r, richness}
+rich.lm.nmds <-lm(Richness ~ EucDist.nmds*Site, data = within_plot)
+summary(rich.lm.nmds)
+anova(rich.lm)
+
+```
+
+```{r, dissimilarity}
+dissim.lm.nmds <-lm(Dissimilarity ~ EucDist.nmds*Site, data = within_plot)
+summary(dissim.lm.nmds)
+anova(dissim.lm.nmds)
+```
+## Plotting the Models
+
+```{r}
+study_shannon.nmds <- ggplot(within_plot, aes(x = EucDist.nmds, y = ShanDiv, color = Site))+
+   geom_point()+
+   geom_smooth(method= "lm") +
+   labs(x = "Euclidean Distance",
+        y = "Shannon index")
+
+study_invsimp.nmds <- ggplot(within_plot, aes(x = EucDist.nmds, y = InvSimp, color = Site))+
+   geom_point()+
+   geom_smooth(method= "lm") +
+   labs(x = "Euclidean Distance", 
+        y = "Inverse Simpson index")
+
+study_richness.nmds <- ggplot(within_plot, aes(x = EucDist.nmds, y = Richness, color = Site))+
+   geom_point()+
+   geom_smooth(method= "lm") +
+   labs(x = "Euclidean Distance",
+        y = "Richness")
+
+study_dissim.nmds <- ggplot(within_plot, aes(x = EucDist.nmds, y = Dissimilarity, color = Site))+
+   geom_point()+
+   geom_smooth(method= "lm") +
+   labs(x = "Euclidean Distance")
+
+study_plots.nmds <- study_shannon.nmds + study_invsimp.nmds + study_richness.nmds + study_dissim.nmds +
+   plot_annotation(tag_levels = 'A')
+
+study_plots.nmds
+
+```
+
+# Mores Bands: 8 Bands and 2 Metrics
+
+
+```{r, 8 bands, 2 metrics}
+more_bands_nmds <- metaMDS(sites,
+                           k = 2,
+                           distance = "euclidean")
+
+plot(more_bands_nmds)
+stressplot(more_bands_nmds)
+```
+
+# More Metrics
+
+
+
+A histogram or a density plots of eucdist - eucdist2 and how correlated are they? 

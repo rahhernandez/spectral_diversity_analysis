@@ -1,0 +1,22 @@
+---
+title: "3_alpha_pcoa"
+author: "Rosaleen Hernandez"
+date: "2026-11-25"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r, packages, results = 'hide', warning = FALSE, message = FALSE}
+library(readxl)
+library(tidyverse)
+library(pracma)
+library(lme4)
+library(modelsummary)
+library(marginaleffects)
+library(patchwork)
+library(ggrepel)
+library(vegan)
+```
