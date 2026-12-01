@@ -87,7 +87,7 @@ sites$msavi2 <- 2*sites$nir_MEAN + 1 - sqrt((2*sites$nir_MEAN + 1)^2 - 8*(sites$
 
 sites$ci <- (sites$red_MEAN - sites$green_MEAN) / (sites$red_MEAN + sites$green_MEAN)
 
-sites <- mutate(sites,
+study_sites <- mutate(sites,
                        site_numeric = as.numeric(as.factor(Site))) %>% 
   select(site_numeric, plotID, blue_MEAN, green_MEAN, red_MEAN, nir_MEAN, msavi2, ci)
 
@@ -97,7 +97,7 @@ The sites were changed to numeric values in order to run the PCA.
 
 ## PCA
 ```{r, running the PCA}
-study_pca <- prcomp(as.matrix(sites[,3:8]), scale = FALSE)
+study_pca <- prcomp(as.matrix(study_sites[,3:8]), scale = FALSE)
 summary(study_pca)
 ```
 
@@ -252,7 +252,6 @@ sites$ci <- (sites$red_MEAN - sites$green_MEAN) / (sites$red_MEAN + sites$green_
 ### PCA with 8 bands
 
 ```{r}
-
 more_bands_pca <- prcomp(as.matrix(sites), scale = FALSE)
 summary(more_bands_pca)
 ```
@@ -338,9 +337,8 @@ improved_plots
 ## Adding More Metrics
 
 
-
 ```{r}
-save.image(file = "alpha_pca.RData")
+save.image(file = "alpha_pca_2.RData")
 ```
 
 
