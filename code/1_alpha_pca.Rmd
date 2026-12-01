@@ -334,6 +334,17 @@ improved_plots <- improved_shan + improved_invsimp + improved_rich + improved_di
 improved_plots
 ```
 
+
+## Comparing Euclidean Distances
+
+```{r}
+
+ggplot(within_plot, aes(x = EucDist, y = EucDist2)) +
+   geom_bin2d() +
+   labs(y = "Euclidean Distance (8 bands, 2 metrics)", x = "Euclidean Distance (4 bands, 2 metrics)", key = "Count", title = "Comparison of Euclidean Distances")
+
+```
+
 ## Adding More Metrics
 
 
