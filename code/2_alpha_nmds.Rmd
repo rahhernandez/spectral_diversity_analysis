@@ -25,10 +25,16 @@ library(vegan)
 load("~/spectral_diversity_analysis/alpha_pca_2.RData")
 ```
 
-# Purpose
+# Introduction 
+
+The original study performed PCAs for testing their spectral variability hypothesis (SVH). A PCA is helpful for condensing multivariate analysis into a more digestible format. An NMDS is similar, but is considered more "flexible" with the type of data that can be inputted.
+
+We are testing which method will be better for predicting spectral diversity. 
 
 
 # 4 Bands, 2 Metrics (Their Study) NMDS
+
+We will be conduction an NMDS with their study data (4 bands, 2 metrics) to test whether an alternative statistical analysis is a better process.
 
 ```{r, 4 bands with 2 metrics}
 set.seed(2)
@@ -44,6 +50,8 @@ plot(study_nmds)
 ```
 ## Extracting Distance
 
+We are interested in utilizing the euclidean distance as a predictor within our linear models. We calculate the euclidean distance and add it to our data, "within_plot". 
+
 ```{r, calculating the euclidean distance manually}
 
 study_eucdist.nmds <- sqrt(study_nmds$points[,1]^2 + study_nmds$points[,2]^2)
@@ -57,6 +65,8 @@ within_plot$EucDist.nmds <- study_eucdist.nmds
 ```
 
 ## Modeling
+
+We will now model to view how well the euclidean distance from the nmds is as predicting our diversity indices: Shannon, Inverse Simpson, Richness and Dissimilarity.
 
 ```{r, shannon}
 shan.lm.nmds <- lm(ShanDiv ~ EucDist.nmds*Site, data = within_plot)
