@@ -20,3 +20,14 @@ library(patchwork)
 library(ggrepel)
 library(vegan)
 ```
+
+
+```{r}
+load("~/spectral_diversity_analysis/code/alpha_nmds.RData")
+```
+
+# Introduction
+
+# 4 Bands, 2 Metrics (Their study) PCoA
+
+
