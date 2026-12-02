@@ -68,28 +68,28 @@ within_plot$EucDist.nmds <- study_eucdist.nmds
 
 We will now model to view how well the euclidean distance from the nmds is as predicting our diversity indices: Shannon, Inverse Simpson, Richness and Dissimilarity.
 
-```{r, shannon}
+```{r, shannon nmds}
 shan.lm.nmds <- lm(ShanDiv ~ EucDist.nmds*Site, data = within_plot)
 summary(shan.lm.nmds)
 anova(shan.lm.nmds)
 ```
 
 
-```{r, invsimp}
+```{r, invsimp nmds}
 invsimp.lm.nmds <-lm(InvSimp ~ EucDist.nmds*Site, data = within_plot)
 summary(invsimp.lm.nmds)
 anova(invsimp.lm.nmds)
 
 ```
 
-```{r, richness}
+```{r, richness nmds}
 rich.lm.nmds <-lm(Richness ~ EucDist.nmds*Site, data = within_plot)
 summary(rich.lm.nmds)
 anova(rich.lm)
 
 ```
 
-```{r, dissimilarity}
+```{r, dissimilarity nmds}
 dissim.lm.nmds <-lm(Dissimilarity ~ EucDist.nmds*Site, data = within_plot)
 summary(dissim.lm.nmds)
 anova(dissim.lm.nmds)
@@ -130,6 +130,8 @@ study_plots.nmds
 
 # Mores Bands: 8 Bands and 2 Metrics
 
+The limitations of the original study is that they only used 4 bands. Within our spectral data, we have 8 total bands. We are interested in viewing whether the addition of these bands improve the linear models.
+
 
 ```{r, 8 bands, 2 metrics}
 more_bands.nmds <- metaMDS(sites,
@@ -159,28 +161,28 @@ within_plot$EucDist.nmds2 <- more_bands_eucdist.nmds
 ## Modeling
 
 
-```{r, shannon}
+```{r, shannon with more bands}
 more_bands_shannon.nmds <- lm(ShanDiv ~ EucDist.nmds2*Site, data = within_plot)
 summary(more_bands_shannon.nmds)
 anova(more_bands_shannon.nmds)
 ```
 
 
-```{r, invsimp}
+```{r, invsimp with more bands}
 more_bands_invsimp.nmds <-lm(InvSimp ~ EucDist.nmds2*Site, data = within_plot)
 summary(more_bands_invsimp.nmds)
 anova(more_bands_invsimp.nmds)
 
 ```
 
-```{r, richness}
+```{r, richness with more bands}
 more_bands_rich.nmds <-lm(Richness ~ EucDist.nmds2*Site, data = within_plot)
 summary(more_bands_rich.nmds)
 anova(more_bands_rich.nmds)
 
 ```
 
-```{r, dissimilarity}
+```{r, dissimilarity with more bands}
 more_bands_dissim.nmds <-lm(Dissimilarity ~ EucDist.nmds2*Site, data = within_plot)
 summary(more_bands_dissim.nmds)
 anova(more_bands_dissim.nmds)
