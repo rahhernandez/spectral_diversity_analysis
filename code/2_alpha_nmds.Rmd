@@ -209,6 +209,20 @@ more_bands_plots.nmds
 
 ```
 
+## Comparison of Euclidean Distances
+
+```{r}
+ggplot(within_plot, aes(x = EucDist.nmds, y = EucDist.nmds2)) +
+   geom_bin2d() +
+   labs(y = "Euclidean Distance (8 bands, 2 metrics)", x = "Euclidean Distance (4 bands, 2 metrics)", key = "Count", title = "Comparison of Euclidean Distances")
+
+```
+
 
 # More Metrics
+
+
+```{r}
+save.image(file = "alpha_nmds.RData")
+```
 
